@@ -1,22 +1,9 @@
 
-const express = require("express");
+const app = require("./src/app");
 
-const app = express();
-
-const PORT = 5000;
-
-// Middleware to parse incoming JSON data
-app.use(express.json());
-
-// First API endpoint
-app.get("/api/v1/health", (req, res) => {
-    res.status(200).json({
-        success: true,
-        message: "LedgerX API is running!"
-    });
-});
+const PORT = process.env.PORT || 5000;
 
 // Start the server
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
     console.log(`LedgerX server running on port ${PORT}`);
 });
