@@ -3,7 +3,9 @@ const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
 
+// Import routes
 const authRoutes = require("./routes/authRoutes");
+const customerRoutes = require("./routes/customerRoutes");
 
 const app = express();
 
@@ -26,5 +28,8 @@ app.get("/api/v1/health", (req, res) => {
 
 // Authentication routes
 app.use("/api/v1/auth", authRoutes);
+
+// Customer routes
+app.use("/api/v1/customers", customerRoutes);
 
 module.exports = app;
